@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Lotería</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Análisis de Datos de Lotería</h1>
+
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <label for="excelFile">Selecciona tu archivo Excel:</label>
+            <input type="file" name="excelFile" id="excelFile" accept=".xlsx, .xls">
+            <button type="submit">Subir y Analizar</button>
+        </form>
+
+        <% if (error) { %>
+            <p class="error-message"><%= error %></p>
+        <% } %>
+
+        <% if (data && data.length > 0) { %>
+            <h2>Datos Procesados:</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <% Object.keys(data[0]).forEach(header => { %>
+                            <th><%= header %></th>
+                        <% }); %>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% data.forEach(row => { %>
+                        <tr>
+                            <% Object.values(row).forEach(value => { %>
+                                <td><%= value %></td>
+                            <% }); %>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } else if (data) { %>
+            <p>El archivo Excel está vacío o no contiene datos procesables.</p>
+        <% } %>
+
+        <p><a href="/analysis">Ir a la sección de análisis (próximamente)</a></p>
+    </div>
+</body>
+</html>
